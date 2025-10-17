@@ -1,42 +1,46 @@
 require_relative "playerbullet.rb"
 
 class Enemy
-  def initialize(id, row)
-    @id = id
-    @row = row
 
-    @image = Gosu::Image.new("misc/images/Enemy.png")
-    @x = 20
-    @y = 100
-    @newx = nil
-    @newy = nil
-    @velocity = 5
-    @squash = 0.2
+  @@direction = 1
+
+  attr_accessor(:x, :y, :dead, :column, :row) #getters
+  def initialize(column, row)
+    @column = column
+    @row = row
+    @image = Gosu::Image.new("misc/images/Enemy.png", :retro => true)
+    @x = 30 * @row
+    @y = 30 * @column
+    @squash = 2.5
     @dead = false
   end
-  def draw(timedrop, turn)
-    
-    @newx = @x+70 * @id + turn*1
-    @newy = @y+60 * @row+(timedrop*70)
-    @image.draw(@newx,@newy, 1, @squash, @squash)
+  def move
+    @x += 10 * @@direction
   end
-  def getX
-    @newx
-  end
-  def setX(x)
-    @newx = x
-  end
-  def boundaries
-    xbounds = [@newx, @newx+305*0.2]
-    ybounds = [@newy, @newy+240*0.2]
-    return [xbounds, ybounds]
+  def movedown
+    @y += 10
   end
 
-  def dead?
-    @dead
+  def wall_collision?
+    if (@x == 0 && @@direction == -1)
+      @@direction *= -1 
+      return true
+    elsif (@x == 420 && @@direction == 1) 
+      @@direction *= -1
+      return true
+    end
+    return false
   end
-
-  def die
-    @dead = true
+  
+  def change_direction
+    @@direction = @@direction * -1
   end
+  def draw
+    @image.draw(@x,@y, 1, @squash, @squash)
+  end
+  def exists?
+    return yes
+  end 
+  
+  
 end

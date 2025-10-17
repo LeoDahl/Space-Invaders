@@ -1,20 +1,23 @@
   require_relative "playerbullet.rb"
   
   class Player
+
+  attr_reader :bullets, :x, :y
+
   def initialize
-    @image = Gosu::Image.new("misc/images/Ship.png")
+    @image = Gosu::Image.new("misc/images/Ship.png", :retro => true)
   
-    @x = 100
-    @y = 900
+    @x = 0
+    @y = 350
     @velocity = 5
-    @squash = 0.2
+    @squash = 2.5
     @bullets = []
 
     @lastshot = Gosu.milliseconds
 
   end
   def draw
-    @image.draw(@x,@y, 1, @squash, @squash)
+    @image.draw(@x,@y, 1, @squash*0.5, @squash)
   end
   def move_left
     @x -= @velocity
@@ -22,15 +25,14 @@
   def move_right
     @x += @velocity
   end
-  def shoot()
+  def shoot
     if (Gosu.milliseconds - @lastshot) > 500
-      bullet = PlayerBullet.new(@x+47, @y+10) ## 47 för centrering
+      puts "shoot"
+
+      bullet = PlayerBullet.new(@x, @y) ## 47 för centrering
       @bullets.push(bullet)
       @lastshot = Gosu.milliseconds
-      
     end
   end
-  def getBullets()
-    @bullets
-  end
+
 end

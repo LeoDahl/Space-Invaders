@@ -2,13 +2,9 @@ class PlayerBullet
   def initialize(x,y)
     @image = Gosu::Image.new("misc/images/PlrBullet.png")
     @x = x
-    @y = y
-    
-    
+    @y = y  
   end
-  def update
 
-  end
   def draw
     @y = @y - 2
     @image.draw(@x,@y)
